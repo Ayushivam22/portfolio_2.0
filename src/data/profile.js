@@ -1,0 +1,45 @@
+export const PROFILE = {
+  label: 'PORTFOLIO / 2026',
+  name: 'Ayush Kumar Shivam',
+  shortName: 'Ayush K. Shivam',
+  initials: 'AKS',
+  role: 'Software Engineer | Backend & Full-Stack Developer',
+  headline: 'Building systems that solve real problems.',
+  subheadline:
+    "I'm Ayush, a computer science engineer focused on backend development, distributed systems, and building reliable software products.",
+  systemsTag: '<Systems & Backend />',
+  systemsHeadline: 'Queues, sandboxes & architectures built from first principles.',
+  systemsNote:
+    'Focused on understanding how software works internally — from OS-level container isolation to distributed job queues and database schemas.',
+  location: 'India',
+  timezoneLabel: 'India (IST)',
+  availability: 'Open to Software Engineering Internships and Opportunities',
+  education: {
+    degree: 'B.Tech in Computer Science and Engineering',
+    institute: 'IIIT Bhagalpur',
+    period: '2023 – 2027',
+  },
+  interests: [
+    'Backend Engineering',
+    'Distributed Systems',
+    'System Design',
+    'Database Design',
+    'Cloud Infrastructure',
+    'AI Integrations',
+    'Full-Stack Development',
+  ],
+  links: {
+    email: 'ayushivam22@gmail.com',
+    github: 'https://github.com/Ayushivam22',
+    linkedin: 'https://www.linkedin.com/in/ayushivam22',
+    resume: '/resume.html',
+  },
+  navItems: [
+    { id: 'judge', label: 'Case Study' },
+    { id: 'work', label: 'Projects' },
+    { id: 'achievements', label: 'Achievements' },
+    { id: 'stack', label: 'Stack' },
+    { id: 'experience', label: 'Experience' },
+  ],
+  heroMarquee: 'Ayush Kumar Shivam — Backend & Full-Stack Engineer —',
+};

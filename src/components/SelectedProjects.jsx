@@ -1,0 +1,267 @@
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowUpRight, Box, Database, FileCode2, FolderGit2, Layers, Sparkles } from 'lucide-react';
+import { SELECTED_PROJECTS } from '../data/projects';
+
+gsap.registerPlugin(ScrollTrigger);
+
+function ProjectVisual({ type }) {
+  if (type === 'judge') {
+    return (
+      <div className="w-full max-w-[540px] space-y-3 text-[#e8efe9]">
+        <div className="rounded-2xl border border-white/15 bg-[#0a1410]/90 p-4 shadow-2xl">
+          <div className="flex items-center justify-between border-b border-white/10 pb-3">
+            <span className="inline-flex items-center gap-2 font-mono text-[11px] text-[#4cc38a]">
+              <Box className="h-3.5 w-3.5" />
+              EXECUTION PIPELINE
+            </span>
+            <span className="rounded-full bg-[#4cc38a]/20 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#4cc38a]">
+              ISOLATED CONTAINER
+            </span>
+          </div>
+          <div className="mt-4 grid grid-cols-3 gap-2 font-mono text-[11px]">
+            <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+              <span className="block text-[10px] text-[#a8b8ae]">QUEUE</span>
+              <span className="mt-1 block font-semibold">Redis BRPOP</span>
+            </div>
+            <div className="rounded-xl border border-[#4cc38a]/40 bg-[#4cc38a]/15 p-3">
+              <span className="block text-[10px] text-[#4cc38a]">CONCURRENCY</span>
+              <span className="mt-1 block font-semibold">Semaphore</span>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+              <span className="block text-[10px] text-[#a8b8ae]">STORAGE</span>
+              <span className="mt-1 block font-semibold">PostgreSQL</span>
+            </div>
+          </div>
+          <div className="mt-3 rounded-xl bg-black/40 p-3 font-mono text-[11px] text-[#a8b8ae]">
+            $ docker run --rm --cpus=0.5 --memory=128m --network=none judge-runner
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (type === 'gymkhana') {
+    return (
+      <div className="w-full max-w-[540px] overflow-hidden rounded-2xl border border-white/15 bg-[#f7f9f8] text-[#101114] shadow-2xl">
+        <div className="flex items-center justify-between border-b border-[#e2e4e9] bg-[#eef2ef] px-4 py-2.5">
+          <div className="flex gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+          </div>
+          <span className="rounded-md bg-white px-3 py-0.5 font-mono text-[11px] text-[#5b6170]">
+            gymkhana.iiitbh.ac.in
+          </span>
+          <span className="font-mono text-[10px] font-semibold text-[#1f6b4a]">2K+ USERS</span>
+        </div>
+
+        <div className="p-5">
+          <div className="rounded-xl bg-[#10201a] p-4 text-[#e8efe9]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#4cc38a]">
+              IIIT Bhagalpur · Student Body
+            </p>
+            <p className="mt-1 text-[20px] font-semibold tracking-tight">
+              Student Gymkhana Portal
+            </p>
+            <p className="mt-1 text-[12px] text-[#a8b8ae]">
+              Technical, Cultural &amp; Sports Councils unified under one responsive web platform.
+            </p>
+          </div>
+
+          <div className="mt-3 grid grid-cols-3 gap-2.5">
+            <div className="rounded-xl border border-[#e2e4e9] bg-white p-3">
+              <Layers className="h-4 w-4 text-[#1f6b4a]" />
+              <p className="mt-1.5 text-[12px] font-semibold">Reusable UI</p>
+              <p className="text-[10.5px] text-[#5b6170]">React + Tailwind</p>
+            </div>
+            <div className="rounded-xl border border-[#e2e4e9] bg-white p-3">
+              <FileCode2 className="h-4 w-4 text-[#1f6b4a]" />
+              <p className="mt-1.5 text-[12px] font-semibold">Cloudinary</p>
+              <p className="text-[10.5px] text-[#5b6170]">Fast Media CDN</p>
+            </div>
+            <div className="rounded-xl border border-[#e2e4e9] bg-white p-3">
+              <FolderGit2 className="h-4 w-4 text-[#1f6b4a]" />
+              <p className="mt-1.5 text-[12px] font-semibold">Web3Forms</p>
+              <p className="text-[10.5px] text-[#5b6170]">Direct Inquiries</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-full max-w-[540px] space-y-3 text-[#e8efe9]">
+      <div className="rounded-2xl border border-white/15 bg-[#0f171b]/95 p-5 shadow-2xl">
+        <div className="flex items-center justify-between border-b border-white/10 pb-3">
+          <span className="inline-flex items-center gap-2 font-mono text-[11px] text-[#4cc38a]">
+            <Sparkles className="h-3.5 w-3.5" />
+            R&amp;D EXPERIMENTS
+          </span>
+          <span className="rounded-full border border-white/15 px-2.5 py-0.5 font-mono text-[10px] text-[#a8b8ae]">
+            EXPLORATION LAB
+          </span>
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[11px]">
+          {['Query', 'LangGraph State', 'Vector DB', 'Ollama LLM', 'Grounded Output'].map(
+            (step, idx, arr) => (
+              <div key={step} className="flex items-center gap-2">
+                <span className="rounded-lg border border-white/15 bg-white/[0.05] px-2.5 py-1.5">
+                  {step}
+                </span>
+                {idx < arr.length - 1 && <span className="text-[#4cc38a]">→</span>}
+              </div>
+            )
+          )}
+        </div>
+
+        <div className="mt-4 grid grid-cols-2 gap-2.5 font-mono text-[11px]">
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+            <Database className="h-3.5 w-3.5 text-[#4cc38a]" />
+            <p className="mt-1.5 font-semibold">Embeddings &amp; Chunks</p>
+            <p className="text-[#a8b8ae]">Semantic retrieval tuning</p>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+            <Sparkles className="h-3.5 w-3.5 text-[#4cc38a]" />
+            <p className="mt-1.5 font-semibold">Local Models</p>
+            <p className="text-[#a8b8ae]">Ollama + LangChain flows</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function SelectedProjects() {
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+
+    const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray('.work-card');
+      cards.forEach((card, i) => {
+        if (i === cards.length - 1) return;
+        const shade = card.querySelector('.card-shade');
+        if (!shade) return;
+
+        gsap.to(shade, {
+          opacity: 0.16,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: cards[i + 1],
+            start: 'top 85%',
+            end: 'top 20%',
+            scrub: true,
+          },
+        });
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      id="work"
+      ref={sectionRef}
+      className="mx-auto max-w-[1248px] px-4 pb-24 pt-24 sm:px-6 sm:pt-32"
+    >
+      <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p className="t-sm font-mono uppercase tracking-[0.14em] text-chalk">
+            Selected Work
+          </p>
+          <h2 className="t-h1 mt-2 max-w-[14ch]">Projects &amp; systems</h2>
+        </div>
+        <p className="t-lg max-w-[32rem] text-ink-2">
+          Production web platforms, distributed infrastructure, and focused AI experiments built to understand systems end-to-end.
+        </p>
+      </div>
+
+      <div className="flex flex-col gap-8">
+        {SELECTED_PROJECTS.map((project, idx) => (
+          <article
+            key={project.id}
+            className="work-card relative grid min-h-[min(640px,calc(100svh-120px))] overflow-hidden rounded-[32px] border border-rule bg-surface shadow-[var(--tile-shadow)] lg:sticky lg:grid-cols-[0.9fr_1.1fr]"
+            style={{ top: `calc(92px + ${idx * 16}px)` }}
+          >
+            <div
+              aria-hidden="true"
+              className="card-shade pointer-events-none absolute inset-0 z-10 rounded-[32px] bg-black opacity-0"
+            />
+
+            <div className="flex flex-col justify-between gap-8 p-6 sm:p-10">
+              <div>
+                <p className="t-sm flex flex-wrap items-center gap-x-3 gap-y-1 text-ink-2">
+                  <span className="font-mono tabular-nums text-ink">{project.num}</span>
+                  <span>{project.category}</span>
+                  <span className="text-chalk">{project.highlight}</span>
+                </p>
+
+                <h3 className="mt-4 text-[clamp(30px,3.4vw,48px)] font-semibold leading-[1.03] tracking-[-0.045em]">
+                  {project.title}
+                </h3>
+
+                <p className="t-lg mt-3 font-medium text-ink">{project.tagline}</p>
+                <p className="mt-4 max-w-[46ch] text-ink-2">{project.description}</p>
+              </div>
+
+              <div>
+                <ul className="flex flex-wrap gap-2">
+                  {project.stack.map((tech) => (
+                    <li
+                      key={tech}
+                      className="t-sm rounded-full border border-rule px-3 py-1 text-ink-2"
+                    >
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+
+                <ul className="mt-6 flex flex-wrap gap-3">
+                  {project.links.map((link) => (
+                    <li key={link.label}>
+                      <a
+                        href={link.href}
+                        target={link.internal ? undefined : '_blank'}
+                        rel={link.internal ? undefined : 'noopener noreferrer'}
+                        data-magnetic="true"
+                        data-cursor={link.internal ? 'Inspect' : 'Open'}
+                        className={`inline-flex h-11 items-center gap-1.5 rounded-full px-5 text-[14px] font-medium transition-transform hover:scale-[1.02] ${
+                          link.primary
+                            ? 'bg-ink text-canvas'
+                            : 'border border-rule text-ink hover:border-ink'
+                        }`}
+                      >
+                        {link.label}
+                        <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div
+              className="relative order-first flex items-center justify-center overflow-hidden p-6 sm:p-10 lg:order-none"
+              style={{ background: project.accentBg }}
+            >
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 opacity-40 [background:radial-gradient(circle_at_70%_20%,rgb(255_255_255/0.22),transparent_55%)]"
+              />
+              <div className="relative flex w-full items-center justify-center">
+                <ProjectVisual type={project.previewType} />
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}

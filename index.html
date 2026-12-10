@@ -2,12 +2,52 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>portfolio_2.0</title>
+    <title>Ayush Kumar Shivam — Software Engineer | Backend &amp; Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Ayush Kumar Shivam is a Computer Science Engineer at IIIT Bhagalpur focused on backend engineering, distributed systems, system design, cloud infrastructure, AI integrations, and full-stack development."
+    />
+    <meta name="author" content="Ayush Kumar Shivam" />
+    <meta
+      name="keywords"
+      content="Ayush Kumar Shivam, Backend Engineer, Full-Stack Developer, Distributed Systems, Online Coding Judge, Docker, Redis, PostgreSQL, AWS, IIIT Bhagalpur, LangGraph, RAG"
+    />
+    <meta property="og:title" content="Ayush Kumar Shivam — Software Engineer | Backend &amp; Full-Stack Developer" />
+    <meta
+      property="og:description"
+      content="Building scalable backend systems, isolated code execution engines, and full-stack products."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ayush Kumar Shivam — Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Building systems that solve real problems. Backend engineering, distributed systems, and full-stack development."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('theme') || 'light';
+          const root = document.documentElement;
+          root.classList.remove('light', 'dark');
+          root.classList.add(saved);
+          root.style.colorScheme = saved;
+        } catch {
+          // ignore storage errors
+        }
+      })();
+    </script>
   </head>
-  <body>
+  <body class="antialiased min-h-screen">
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

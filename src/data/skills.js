@@ -1,0 +1,65 @@
+export const SKILL_CATEGORIES = [
+  {
+    id: 'backend',
+    label: 'Backend',
+    direction: -1,
+    skills: [
+      { name: 'Node.js', color: '#3C873A', tag: 'Runtime' },
+      { name: 'Express.js', color: '#4CC38A', tag: 'Framework' },
+      { name: 'PostgreSQL', color: '#336791', tag: 'Relational DB' },
+      { name: 'Redis', color: '#DC382D', tag: 'Queue & Cache' },
+      { name: 'REST APIs', color: '#1F6B4A', tag: 'Contracts' },
+    ],
+  },
+  {
+    id: 'frontend',
+    label: 'Frontend',
+    direction: 1,
+    skills: [
+      { name: 'React', color: '#61DAFB', tag: 'UI Library' },
+      { name: 'JavaScript', color: '#E8C900', tag: 'ES2024' },
+      { name: 'Tailwind CSS', color: '#06B6D4', tag: 'Styling' },
+      { name: 'Next.js', color: '#4CC38A', tag: 'Internship Stack' },
+      { name: 'GSAP', color: '#0AE448', tag: 'Motion' },
+    ],
+  },
+  {
+    id: 'cloud',
+    label: 'Cloud & DevOps',
+    direction: -1,
+    skills: [
+      { name: 'AWS', color: '#FF9900', tag: 'Cloud' },
+      { name: 'EC2', color: '#FF9900', tag: 'Compute' },
+      { name: 'S3', color: '#569A31', tag: 'Object Storage' },
+      { name: 'CloudFront', color: '#8C4FFF', tag: 'CDN' },
+      { name: 'Docker', color: '#2496ED', tag: 'Sandboxing' },
+      { name: 'Nginx', color: '#009639', tag: 'Reverse Proxy' },
+      { name: 'PM2', color: '#2B037A', tag: 'Process Manager' },
+      { name: 'CI/CD', color: '#4CC38A', tag: 'Automation' },
+    ],
+  },
+  {
+    id: 'engineering',
+    label: 'Engineering',
+    direction: 1,
+    skills: [
+      { name: 'System Design', color: '#4CC38A', tag: 'Architecture' },
+      { name: 'Data Structures & Algorithms', color: '#F5C542', tag: '1000+ Solved' },
+      { name: 'Database Design', color: '#336791', tag: 'Indexing & ACID' },
+      { name: 'Distributed Systems', color: '#1F6B4A', tag: 'Queues & Workers' },
+      { name: 'API Design', color: '#06B6D4', tag: 'Idempotency' },
+    ],
+  },
+  {
+    id: 'ai',
+    label: 'AI & Integrations',
+    direction: -1,
+    skills: [
+      { name: 'LangChain', color: '#1C3C3C', tag: 'Pipelines' },
+      { name: 'LangGraph', color: '#4CC38A', tag: 'Stateful Graphs' },
+      { name: 'RAG', color: '#00BB7F', tag: 'Retrieval' },
+      { name: 'Ollama', color: '#5B6170', tag: 'Local Inference' },
+      { name: 'LLM Integrations', color: '#625FFF', tag: 'Tool Calling' },
+    ],
+  },
+];
