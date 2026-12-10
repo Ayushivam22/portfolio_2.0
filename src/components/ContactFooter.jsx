@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ArrowUp, ArrowUpRight, FileText } from 'lucide-react';
+import profileImg from '../assets/profile.jpeg';
 import { PROFILE } from '../data/profile';
+import { scrollToSection } from '../utils/scroll';
 
 const FOOTER_MARQUEE_TERMS = [
   'Node.js',
@@ -43,16 +45,20 @@ export default function ContactFooter({ onOpenContact }) {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToSection('top');
   };
 
   return (
     <footer id="contact" className="relative overflow-hidden bg-band text-band-ink">
       <div className="mx-auto max-w-[1248px] px-4 pb-12 pt-28 sm:px-6 sm:pt-36">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:gap-8">
-          <div className="grid h-16 w-16 shrink-0 place-items-center rounded-full border border-band-rule bg-band-node font-mono text-[18px] font-semibold text-band-glow sm:h-[88px] sm:w-[88px] sm:text-[22px]">
-            {PROFILE.initials}
-          </div>
+          <img
+            src={profileImg}
+            alt={PROFILE.name}
+            width={88}
+            height={88}
+            className="h-16 w-16 shrink-0 rounded-full border border-band-rule object-cover object-top sm:h-[88px] sm:w-[88px]"
+          />
           <div>
             <h2 className="text-[clamp(42px,7.5vw,112px)] font-semibold leading-[0.94] tracking-[-0.055em]">
               Have something interesting to build?

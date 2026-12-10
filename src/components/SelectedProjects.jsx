@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, Box, Database, FileCode2, FolderGit2, Layers, Sparkles } from 'lucide-react';
 import { SELECTED_PROJECTS } from '../data/projects';
+import { scrollToSection } from '../utils/scroll';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -228,6 +229,14 @@ export default function SelectedProjects() {
                     <li key={link.label}>
                       <a
                         href={link.href}
+                        onClick={
+                          link.internal
+                            ? (e) => {
+                                e.preventDefault();
+                                scrollToSection(link.href);
+                              }
+                            : undefined
+                        }
                         target={link.internal ? undefined : '_blank'}
                         rel={link.internal ? undefined : 'noopener noreferrer'}
                         data-magnetic="true"

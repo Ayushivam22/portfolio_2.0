@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
+import profileImg from '../assets/profile.jpeg';
 import { PROFILE } from '../data/profile';
+import { scrollToSection } from '../utils/scroll';
 
 export default function Navbar({ theme, toggleTheme, onOpenContact }) {
   const [activeId, setActiveId] = useState('');
@@ -76,12 +78,20 @@ export default function Navbar({ theme, toggleTheme, onOpenContact }) {
       >
         <a
           href="#top"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToSection('top');
+          }}
           data-magnetic="true"
           className="flex items-center gap-2.5 rounded-full py-1 pl-1 pr-3 transition-opacity hover:opacity-85"
         >
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-[12px] font-semibold tracking-tight text-canvas">
-            {PROFILE.initials}
-          </span>
+          <img
+            src={profileImg}
+            alt={PROFILE.name}
+            width={32}
+            height={32}
+            className="h-8 w-8 rounded-full object-cover object-top"
+          />
           <span className="hidden text-[15px] font-semibold tracking-[-0.02em] sm:inline">
             {PROFILE.shortName}
           </span>
@@ -107,6 +117,10 @@ export default function Navbar({ theme, toggleTheme, onOpenContact }) {
               >
                 <a
                   href={`#${item.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection(item.id);
+                  }}
                   className={`block whitespace-nowrap rounded-full px-3.5 py-2 text-[14px] font-medium transition-colors duration-300 ${
                     isActive ? 'text-canvas' : 'text-ink-2 hover:text-ink'
                   }`}
@@ -161,7 +175,11 @@ export default function Navbar({ theme, toggleTheme, onOpenContact }) {
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setMenuOpen(false);
+                    scrollToSection(item.id);
+                  }}
                   className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[15px] font-medium text-ink transition-colors hover:bg-canvas"
                 >
                   <span>{item.label}</span>

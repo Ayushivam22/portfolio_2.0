@@ -32,7 +32,6 @@
   }
 
   html {
-    scroll-behavior: smooth;
     font-family: 'Geist', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
 
@@ -118,7 +117,7 @@
 
 .shelf section[id],
 .shelf footer[id] {
-  scroll-margin-top: 84px;
+  scroll-margin-top: 0px;
 }
 
 .shelf .link {
@@ -183,7 +182,7 @@
 
 /* Split Portrait Effect */
 .split-portrait {
-  --split: 52%;
+  --split: 80%;
   --mx: -999px;
   --my: -999px;
   --r: 0px;

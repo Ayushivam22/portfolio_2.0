@@ -1,13 +1,17 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ArrowDownRight, MapPin } from 'lucide-react';
+import profileImg from '../assets/profile.jpeg';
 import { PROFILE } from '../data/profile';
+import { renderAsciiPortrait } from '../utils/asciiPortrait';
+import { scrollToSection } from '../utils/scroll';
 
 export default function Hero({ ready, onOpenContact }) {
   const heroRef = useRef(null);
   const bgCanvasRef = useRef(null);
-  const codeCanvasRef = useRef(null);
+  const asciiCanvasRef = useRef(null);
   const portraitRef = useRef(null);
+  const imgRef = useRef(null);
 
   // Subtle interactive dot-matrix background canvas
   useEffect(() => {
@@ -84,124 +88,53 @@ export default function Hero({ ready, onOpenContact }) {
     };
   }, []);
 
-  // Split portrait live systems code canvas + cursor reveal
+  // Split portrait ASCII character canvas + 80% default slider + cursor reveal
   useEffect(() => {
-    const canvas = codeCanvasRef.current;
+    const canvas = asciiCanvasRef.current;
     const container = portraitRef.current;
-    if (!canvas || !container) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    const img = imgRef.current;
+    if (!canvas || !container || !img) return;
 
-    let rafId = null;
-    let frame = 0;
-
-    const lines = [
-      '// judge-worker/semaphore.js',
-      'const PERMITS = Number(process.env.MAX_WORKERS || 4);',
-      'const waitingQueue = [];',
-      'let active = 0;',
-      '',
-      'async function acquirePermit() {',
-      '  if (active < PERMITS) { active++; return; }',
-      '  await new Promise((res) => waitingQueue.push(res));',
-      '}',
-      '',
-      'async function executeInDocker(job) {',
-      '  await acquirePermit();',
-      '  try {',
-      '    return await spawnSandbox(job, {',
-      '      cpus: "0.5",',
-      '      memory: "128m",',
-      '      network: "none",',
-      '      timeoutMs: 2000',
-      '    });',
-      '  } finally {',
-      '    active--;',
-      '    if (waitingQueue.length) waitingQueue.shift()();',
-      '  }',
-      '}',
-      '',
-      '// redis-queue: BRPOP submissions:queue',
-      '// status: QUEUED -> COMPILING -> ACCEPTED',
-    ];
-
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = canvas.clientWidth;
-      const h = canvas.clientHeight;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-
-    const drawCode = () => {
-      const w = canvas.clientWidth;
-      const h = canvas.clientHeight;
-      ctx.fillStyle = '#0e1814';
-      ctx.fillRect(0, 0, w, h);
-
-      // Subtle grid lines inside code view
-      ctx.strokeStyle = 'rgba(76, 195, 138, 0.08)';
-      ctx.lineWidth = 1;
-      for (let gx = 0; gx < w; gx += 28) {
-        ctx.beginPath();
-        ctx.moveTo(gx, 0);
-        ctx.lineTo(gx, h);
-        ctx.stroke();
-      }
-
-      ctx.font = '11.5px "JetBrains Mono", monospace';
-      const lineH = 17;
-      const startY = 26;
-      const offset = (frame * 0.25) % (lines.length * lineH);
-
-      for (let pass = 0; pass < 2; pass++) {
-        lines.forEach((line, idx) => {
-          const y = startY + idx * lineH + pass * (lines.length * lineH) - offset;
-          if (y < -20 || y > h + 20) return;
-
-          if (line.startsWith('//')) {
-            ctx.fillStyle = '#4cc38a';
-          } else if (line.includes('async') || line.includes('const') || line.includes('try') || line.includes('finally')) {
-            ctx.fillStyle = '#e8efe9';
-          } else if (line.includes('"')) {
-            ctx.fillStyle = '#f5c542';
-          } else {
-            ctx.fillStyle = '#9db4a8';
-          }
-          ctx.fillText(line, 18, y);
-        });
-      }
-
-      frame += 1;
-      rafId = requestAnimationFrame(drawCode);
+    const drawAscii = () => {
+      const isDark = document.documentElement.classList.contains('dark');
+      renderAsciiPortrait(canvas, img, { isDark });
     };
 
     const handlePointerMove = (e) => {
       const rect = container.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-      const pct = Math.max(12, Math.min(88, (x / rect.width) * 100));
+      const pct = Math.max(6, Math.min(94, (x / rect.width) * 100));
       container.style.setProperty('--split', `${pct.toFixed(1)}%`);
       container.style.setProperty('--mx', `${x}px`);
       container.style.setProperty('--my', `${y}px`);
-      container.style.setProperty('--r', '86px');
+      container.style.setProperty('--r', '88px');
     };
 
     const handlePointerLeave = () => {
-      container.style.setProperty('--split', '54%');
+      container.style.setProperty('--split', '80%');
       container.style.setProperty('--r', '0px');
     };
 
-    resize();
-    drawCode();
-    window.addEventListener('resize', resize);
+    if (img.complete) {
+      drawAscii();
+    } else {
+      img.addEventListener('load', drawAscii, { once: true });
+    }
+
+    const themeObserver = new MutationObserver(drawAscii);
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+
+    window.addEventListener('resize', drawAscii);
     container.addEventListener('mousemove', handlePointerMove);
     container.addEventListener('mouseleave', handlePointerLeave);
 
     return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', resize);
+      themeObserver.disconnect();
+      window.removeEventListener('resize', drawAscii);
       container.removeEventListener('mousemove', handlePointerMove);
       container.removeEventListener('mouseleave', handlePointerLeave);
     };
@@ -255,13 +188,13 @@ export default function Hero({ ready, onOpenContact }) {
             {PROFILE.subheadline}
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] font-medium text-ink-2 lg:justify-end">
+          <div className="mt-6 flex flex-col gap-2 text-[13px] font-medium text-ink-2 lg:items-end">
             <span className="inline-flex items-center gap-1.5 text-ink">
               <MapPin className="h-3.5 w-3.5 text-chalk" />
               {PROFILE.location}
             </span>
-            <span className="inline-flex items-center gap-2">
-              <span className="relative flex h-2 w-2">
+            <span className="inline-flex items-center gap-2 rounded-full border border-rule bg-surface/70 px-3 py-1 text-[12px] text-ink">
+              <span className="relative flex h-2 w-2 shrink-0">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-chalk opacity-70" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-chalk" />
               </span>
@@ -270,62 +203,24 @@ export default function Hero({ ready, onOpenContact }) {
           </div>
         </div>
 
-        {/* Center Split Portrait Placeholder + Live Execution Canvas */}
+        {/* Center Split Portrait + ASCII Character Canvas */}
         <div className="hero-portrait order-1 mx-auto w-full max-w-[300px] sm:max-w-[360px] lg:order-2 lg:max-w-[420px]">
           <div
             ref={portraitRef}
-            data-cursor="Inspect"
+            data-cursor="ASCII"
             className="split-portrait relative aspect-square w-full overflow-hidden rounded-[36px] border border-rule bg-surface shadow-[var(--tile-shadow)]"
           >
-            {/* Editorial Portrait Placeholder Layer */}
-            <div className="absolute inset-0 flex flex-col justify-between bg-[linear-gradient(155deg,var(--surface)_0%,var(--canvas)_100%)] p-6">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-2">
-                  Portrait / 01
-                </span>
-                <span className="rounded-full border border-rule px-2.5 py-0.5 font-mono text-[10px] text-ink-2">
-                  IIITB &apos;27
-                </span>
-              </div>
+            {/* Profile Portrait Layer */}
+            <img
+              ref={imgRef}
+              src={profileImg}
+              alt={PROFILE.name}
+              className="absolute inset-0 h-full w-full object-cover object-top"
+              fetchPriority="high"
+            />
 
-              {/* Minimal Geometric Portrait Silhouette */}
-              <div className="relative mx-auto flex w-44 flex-col items-center justify-center sm:w-52">
-                <svg
-                  viewBox="0 0 220 220"
-                  className="h-full w-full text-ink"
-                  aria-label="Profile photograph placeholder for Ayush Kumar Shivam"
-                  role="img"
-                >
-                  <circle cx="110" cy="110" r="96" fill="none" stroke="currentColor" strokeOpacity="0.12" strokeDasharray="4 6" />
-                  <circle cx="110" cy="82" r="34" fill="currentColor" fillOpacity="0.1" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.5" />
-                  <path
-                    d="M46 186 C46 144 74 128 110 128 C146 128 174 144 174 186"
-                    fill="currentColor"
-                    fillOpacity="0.08"
-                    stroke="currentColor"
-                    strokeOpacity="0.35"
-                    strokeWidth="1.5"
-                  />
-                  <text
-                    x="110"
-                    y="88"
-                    textAnchor="middle"
-                    className="fill-current font-mono text-[18px] font-semibold"
-                    fillOpacity="0.8"
-                  >
-                    AKS
-                  </text>
-                </svg>
-              </div>
-
-              <div className="flex items-center justify-between border-t border-rule pt-3">
-                <span className="text-[12px] font-medium text-ink">Ayush Kumar Shivam</span>
-                <span className="font-mono text-[11px] text-ink-2">Photo Placeholder</span>
-              </div>
-            </div>
-
-            {/* Live Systems Code Layer */}
-            <canvas ref={codeCanvasRef} aria-hidden="true" className="split-code absolute inset-0 h-full w-full" />
+            {/* ASCII Portrait Layer */}
+            <canvas ref={asciiCanvasRef} aria-hidden="true" className="split-code absolute inset-0 h-full w-full" />
 
             {/* Interactive Split Divider */}
             <span
@@ -335,7 +230,7 @@ export default function Hero({ ready, onOpenContact }) {
             />
           </div>
           <p className="mt-2.5 text-center font-mono text-[11px] text-ink-2">
-            Move cursor across frame to inspect internals
+            Hover across portrait to reveal ASCII layer
           </p>
         </div>
 
@@ -361,6 +256,10 @@ export default function Hero({ ready, onOpenContact }) {
           <div className="mt-7 flex flex-wrap gap-3">
             <a
               href="#judge"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection('judge');
+              }}
               data-magnetic="true"
               className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-canvas transition-transform hover:scale-[1.02]"
             >

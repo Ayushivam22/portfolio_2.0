@@ -189,7 +189,7 @@ export default function JudgeCaseStudy() {
           </div>
 
           {/* Interactive Browser + Terminal Execution Frame */}
-          <div className="judge-fade relative pb-14 sm:pr-8">
+          <div className="judge-fade relative sm:pb-28 sm:pr-6">
             <figure className="m-0 overflow-hidden rounded-[20px] border border-white/10 bg-[#0b1511] shadow-[0_40px_90px_-30px_rgba(0,0,0,0.75)]">
               <figcaption className="flex h-10 items-center justify-between gap-3 border-b border-band-rule bg-[#12221b] px-4">
                 <span aria-hidden="true" className="flex shrink-0 gap-1.5">
