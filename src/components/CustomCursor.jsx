@@ -19,6 +19,13 @@ export default function CustomCursor() {
     let ringX = -100;
     let ringY = -100;
     let rafId = null;
+    let activeMagnetic = null;
+
+    const resetMagnetic = (el) => {
+      if (!el) return;
+      el.style.transition = 'transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1)';
+      el.style.transform = 'translate3d(0, 0, 0)';
+    };
 
     const onMove = (e) => {
       mouseX = e.clientX;
@@ -34,11 +41,27 @@ export default function CustomCursor() {
 
       const target = e.target?.closest?.('[data-cursor]');
       setLabel(target ? target.getAttribute('data-cursor') || '' : '');
+
+      const magnetic = e.target?.closest?.('[data-magnetic="true"]');
+      if (activeMagnetic && activeMagnetic !== magnetic) {
+        resetMagnetic(activeMagnetic);
+      }
+      activeMagnetic = magnetic || null;
+
+      if (activeMagnetic) {
+        const rect = activeMagnetic.getBoundingClientRect();
+        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
+        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+        activeMagnetic.style.transition = 'none';
+        activeMagnetic.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+      }
     };
 
     const onLeave = () => {
       visibleRef.current = false;
       setVisible(false);
+      resetMagnetic(activeMagnetic);
+      activeMagnetic = null;
     };
 
     const tick = () => {
@@ -50,41 +73,15 @@ export default function CustomCursor() {
       rafId = requestAnimationFrame(tick);
     };
 
-    const magnetics = new WeakMap();
-    const onMouseOver = (e) => {
-      const el = e.target?.closest?.('[data-magnetic="true"]');
-      if (!el || magnetics.has(el)) return;
-
-      const handleMove = (ev) => {
-        const rect = el.getBoundingClientRect();
-        const dx = (ev.clientX - (rect.left + rect.width / 2)) * 0.22;
-        const dy = (ev.clientY - (rect.top + rect.height / 2)) * 0.22;
-        el.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
-      };
-
-      const handleOut = () => {
-        el.style.transition = 'transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1)';
-        el.style.transform = 'translate3d(0, 0, 0)';
-        setTimeout(() => {
-          el.style.transition = '';
-        }, 450);
-      };
-
-      el.addEventListener('mousemove', handleMove);
-      el.addEventListener('mouseleave', handleOut);
-      magnetics.set(el, true);
-    };
-
     window.addEventListener('mousemove', onMove, { passive: true });
     document.addEventListener('mouseleave', onLeave);
-    document.addEventListener('mouseover', onMouseOver, { passive: true });
     rafId = requestAnimationFrame(tick);
 
     return () => {
       document.documentElement.classList.remove('has-cursor');
       window.removeEventListener('mousemove', onMove);
       document.removeEventListener('mouseleave', onLeave);
-      document.removeEventListener('mouseover', onMouseOver);
+      resetMagnetic(activeMagnetic);
       if (rafId) cancelAnimationFrame(rafId);
     };
   }, []);

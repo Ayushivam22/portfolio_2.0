@@ -22,25 +22,26 @@ const FOOTER_MARQUEE_TERMS = [
   'Ollama',
 ];
 
+function formatIstTime() {
+  try {
+    return new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+    }).format(new Date());
+  } catch {
+    return 'IST';
+  }
+}
+
 export default function ContactFooter({ onOpenContact }) {
-  const [istTime, setIstTime] = useState('');
+  const [istTime, setIstTime] = useState(formatIstTime);
 
   useEffect(() => {
-    const updateClock = () => {
-      try {
-        const formatted = new Intl.DateTimeFormat('en-IN', {
-          timeZone: 'Asia/Kolkata',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: true,
-        }).format(new Date());
-        setIstTime(formatted);
-      } catch {
-        setIstTime('IST');
-      }
-    };
-    updateClock();
-    const id = setInterval(updateClock, 30000);
+    const id = setInterval(() => {
+      setIstTime(formatIstTime());
+    }, 30000);
     return () => clearInterval(id);
   }, []);
 
@@ -127,14 +128,16 @@ export default function ContactFooter({ onOpenContact }) {
       {/* Footer Marquee */}
       <div className="overflow-hidden border-y border-band-rule py-5" aria-hidden="true">
         <div className="footer-marquee flex w-max gap-8 whitespace-nowrap text-[clamp(22px,2.5vw,34px)] font-semibold tracking-[-0.03em]">
-          {[...FOOTER_MARQUEE_TERMS, ...FOOTER_MARQUEE_TERMS].map((term, idx) => (
-            <span
-              key={`${term}-${idx}`}
-              className={idx % 2 === 1 ? 'text-band-ink-2' : 'text-band-ink'}
-            >
-              {term}
-            </span>
-          ))}
+          {['a', 'b'].flatMap((copy) =>
+            FOOTER_MARQUEE_TERMS.map((term, idx) => (
+              <span
+                key={`${term}-${copy}`}
+                className={idx % 2 === 1 ? 'text-band-ink-2' : 'text-band-ink'}
+              >
+                {term}
+              </span>
+            ))
+          )}
         </div>
       </div>
 

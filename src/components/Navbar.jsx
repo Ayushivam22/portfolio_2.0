@@ -10,8 +10,8 @@ export default function Navbar({ theme, toggleTheme, onOpenContact }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [pillStyle, setPillStyle] = useState({ left: 0, width: 0, opacity: 0 });
   const navListRef = useRef(null);
-  const itemRefs = useRef({});
-  const lastY = useRef(0);
+  const itemMapRef = useRef({});
+  const lastYRef = useRef(0);
 
   // Track active section with IntersectionObserver
   useEffect(() => {
@@ -37,7 +37,7 @@ export default function Navbar({ theme, toggleTheme, onOpenContact }) {
 
   // Update sliding active pill indicator
   useEffect(() => {
-    const activeEl = itemRefs.current[activeId];
+    const activeEl = itemMapRef.current[activeId];
     if (!activeEl || !navListRef.current) {
       setPillStyle((prev) => ({ ...prev, opacity: 0 }));
       return;
@@ -55,12 +55,12 @@ export default function Navbar({ theme, toggleTheme, onOpenContact }) {
       const y = window.scrollY;
       if (y < 120) {
         setHidden(false);
-      } else if (y > lastY.current + 12 && !menuOpen) {
+      } else if (y > lastYRef.current + 12 && !menuOpen) {
         setHidden(true);
-      } else if (y < lastY.current - 8) {
+      } else if (y < lastYRef.current - 8) {
         setHidden(false);
       }
-      lastY.current = y;
+      lastYRef.current = y;
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -112,7 +112,7 @@ export default function Navbar({ theme, toggleTheme, onOpenContact }) {
             return (
               <li
                 key={item.id}
-                ref={(el) => (itemRefs.current[item.id] = el)}
+                ref={(el) => (itemMapRef.current[item.id] = el)}
                 className="relative"
               >
                 <a

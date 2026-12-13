@@ -116,10 +116,9 @@ export default function Hero({ ready, onOpenContact }) {
       container.style.setProperty('--r', '0px');
     };
 
+    img.addEventListener('load', drawAscii, { once: true });
     if (img.complete) {
       drawAscii();
-    } else {
-      img.addEventListener('load', drawAscii, { once: true });
     }
 
     const themeObserver = new MutationObserver(drawAscii);
@@ -133,6 +132,7 @@ export default function Hero({ ready, onOpenContact }) {
     container.addEventListener('mouseleave', handlePointerLeave);
 
     return () => {
+      img.removeEventListener('load', drawAscii);
       themeObserver.disconnect();
       window.removeEventListener('resize', drawAscii);
       container.removeEventListener('mousemove', handlePointerMove);

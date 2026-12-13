@@ -113,8 +113,7 @@ export default function TechStack() {
       <div className="mt-10 space-y-5 pb-24 sm:pb-32">
         {selectedCat === 'all' ? (
           SKILL_CATEGORIES.map((cat) => {
-            // Repeat items smoothly so wide viewports never show gaps in infinite scroll
-            const repeated = [...cat.skills, ...cat.skills, ...cat.skills, ...cat.skills];
+            const copies = ['c1', 'c2', 'c3', 'c4'];
             return (
               <div key={cat.id} className="space-y-1.5">
                 <div className="mx-auto max-w-[1248px] px-4 sm:px-6">
@@ -124,24 +123,26 @@ export default function TechStack() {
                 </div>
                 <div className="stack-row" role="group" aria-label={cat.label}>
                   <ul className="stack-track" data-dir={cat.direction}>
-                    {repeated.map((skill, idx) => (
-                      <li
-                        key={`${skill.name}-${idx}`}
-                        aria-hidden={idx >= cat.skills.length}
-                        onMouseMove={handleTileMouseMove}
-                        className={`stack-tile ${idx >= cat.skills.length ? 'stack-dup' : ''}`}
-                        style={{ '--c': skill.color }}
-                      >
-                        <span aria-hidden="true" className="stack-glow" />
-                        <Cpu className="stack-icon h-4 w-4 shrink-0" />
-                        <span className="relative whitespace-nowrap text-[15px] font-semibold tracking-[-0.01em]">
-                          {skill.name}
-                        </span>
-                        <span className="relative whitespace-nowrap rounded-full border border-rule px-2 py-0.5 font-mono text-[10.5px] text-ink-2">
-                          {skill.tag}
-                        </span>
-                      </li>
-                    ))}
+                    {copies.flatMap((copy, copyIdx) =>
+                      cat.skills.map((skill) => (
+                        <li
+                          key={`${skill.name}-${copy}`}
+                          aria-hidden={copyIdx > 0}
+                          onMouseMove={handleTileMouseMove}
+                          className={`stack-tile ${copyIdx > 0 ? 'stack-dup' : ''}`}
+                          style={{ '--c': skill.color }}
+                        >
+                          <span aria-hidden="true" className="stack-glow" />
+                          <Cpu className="stack-icon h-4 w-4 shrink-0" />
+                          <span className="relative whitespace-nowrap text-[15px] font-semibold tracking-[-0.01em]">
+                            {skill.name}
+                          </span>
+                          <span className="relative whitespace-nowrap rounded-full border border-rule px-2 py-0.5 font-mono text-[10.5px] text-ink-2">
+                            {skill.tag}
+                          </span>
+                        </li>
+                      ))
+                    )}
                   </ul>
                 </div>
               </div>

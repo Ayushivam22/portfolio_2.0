@@ -426,14 +426,16 @@ export default function JudgeCaseStudy() {
             </p>
             <div className="mt-6 overflow-hidden" aria-hidden="true">
               <div className="model-marquee flex w-max gap-3">
-                {[...JUDGE_CASE_STUDY.stackTags, ...JUDGE_CASE_STUDY.stackTags].map((tag, i) => (
-                  <span
-                    key={`${tag}-${i}`}
-                    className="whitespace-nowrap rounded-full border border-band-rule px-4 py-2 text-[14px] font-medium"
-                  >
-                    {tag}
-                  </span>
-                ))}
+                {['a', 'b'].flatMap((copy) =>
+                  JUDGE_CASE_STUDY.stackTags.map((tag) => (
+                    <span
+                      key={`${tag}-${copy}`}
+                      className="whitespace-nowrap rounded-full border border-band-rule px-4 py-2 text-[14px] font-medium"
+                    >
+                      {tag}
+                    </span>
+                  ))
+                )}
               </div>
             </div>
           </div>
