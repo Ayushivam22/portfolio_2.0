@@ -1,11 +1,21 @@
-import { useEffect, useState } from 'react';
-import { ArrowUp, Check, Copy, Send, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUp, Check, Copy, Loader2, Send, X } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 
 export default function ContactModal({ open, onClose }) {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState('idle');
+  const [errorMsg, setErrorMsg] = useState('');
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef(null);
+  const closeTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -26,20 +36,53 @@ export default function ContactModal({ open, onClose }) {
     try {
       await navigator.clipboard.writeText(PROFILE.links.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
     } catch {
       // fallback: ignore clipboard error
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
+    setStatus('submitting');
+    setErrorMsg('');
+
+    try {
+      const accessKey = PROFILE.links.web3formsKey?.trim();
+      if (!accessKey) {
+        throw new Error('Contact form key is not configured.');
+      }
+
+      const formData = new FormData(e.target);
+      formData.append('access_key', accessKey);
+      formData.append('subject', `Portfolio inquiry from ${form.name}`);
+
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData,
+      });
+
+      const data = await response.json();
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || 'Unable to send message right now.');
+      }
+
+      setStatus('success');
       setForm({ name: '', email: '', message: '' });
-      onClose();
-    }, 1800);
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = setTimeout(() => {
+        setStatus('idle');
+        onClose();
+      }, 2200);
+    } catch (err) {
+      setStatus('error');
+      setErrorMsg(
+        err instanceof Error && err.message
+          ? err.message
+          : 'Could not send right now. Please try email directly.'
+      );
+    }
   };
 
   return (
@@ -93,11 +136,11 @@ export default function ContactModal({ open, onClose }) {
           </button>
         </div>
 
-        {submitted ? (
+        {status === 'success' ? (
           <div className="mt-6 rounded-2xl border border-chalk/40 bg-chalk/10 p-6 text-center">
-            <p className="font-semibold text-ink">Message queued!</p>
+            <p className="font-semibold text-ink">Message sent!</p>
             <p className="t-sm mt-1 text-ink-2">
-              Thanks for reaching out — you can also email directly at {PROFILE.links.email}.
+              Delivered via Web3Forms to {PROFILE.links.email}. Thanks for reaching out.
             </p>
           </div>
         ) : (
@@ -108,12 +151,14 @@ export default function ContactModal({ open, onClose }) {
               </label>
               <input
                 id="contact-name"
+                name="name"
                 type="text"
                 required
+                disabled={status === 'submitting'}
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="Jane Doe"
-                className="mt-1.5 w-full rounded-xl border border-rule bg-canvas px-3.5 py-2.5 text-[15px] text-ink outline-none transition-colors focus:border-chalk"
+                className="mt-1.5 w-full rounded-xl border border-rule bg-canvas px-3.5 py-2.5 text-[15px] text-ink outline-none transition-colors focus:border-chalk disabled:opacity-60"
               />
             </div>
 
@@ -123,12 +168,14 @@ export default function ContactModal({ open, onClose }) {
               </label>
               <input
                 id="contact-email"
+                name="email"
                 type="email"
                 required
+                disabled={status === 'submitting'}
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 placeholder="jane@company.com"
-                className="mt-1.5 w-full rounded-xl border border-rule bg-canvas px-3.5 py-2.5 text-[15px] text-ink outline-none transition-colors focus:border-chalk"
+                className="mt-1.5 w-full rounded-xl border border-rule bg-canvas px-3.5 py-2.5 text-[15px] text-ink outline-none transition-colors focus:border-chalk disabled:opacity-60"
               />
             </div>
 
@@ -138,14 +185,22 @@ export default function ContactModal({ open, onClose }) {
               </label>
               <textarea
                 id="contact-msg"
+                name="message"
                 rows={4}
                 required
+                disabled={status === 'submitting'}
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 placeholder="Tell me about the role, system, or problem you're building..."
-                className="mt-1.5 w-full resize-y rounded-xl border border-rule bg-canvas px-3.5 py-2.5 text-[15px] text-ink outline-none transition-colors focus:border-chalk"
+                className="mt-1.5 w-full resize-y rounded-xl border border-rule bg-canvas px-3.5 py-2.5 text-[15px] text-ink outline-none transition-colors focus:border-chalk disabled:opacity-60"
               />
             </div>
+
+            {status === 'error' && (
+              <p role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2 text-[13px] text-red-500">
+                {errorMsg}
+              </p>
+            )}
 
             <div className="flex items-center justify-end gap-3 pt-2">
               <a
@@ -157,10 +212,20 @@ export default function ContactModal({ open, onClose }) {
               </a>
               <button
                 type="submit"
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-chalk px-6 text-[14px] font-semibold text-chalk-ink transition-transform hover:scale-[1.02]"
+                disabled={status === 'submitting'}
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-chalk px-6 text-[14px] font-semibold text-chalk-ink transition-transform hover:scale-[1.02] disabled:opacity-70"
               >
-                <Send className="h-3.5 w-3.5" />
-                Send Message
+                {status === 'submitting' ? (
+                  <>
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    Sending...
+                  </>
+                ) : (
+                  <>
+                    <Send className="h-3.5 w-3.5" />
+                    Send Message
+                  </>
+                )}
               </button>
             </div>
           </form>

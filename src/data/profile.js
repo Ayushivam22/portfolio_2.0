@@ -34,6 +34,7 @@ export const PROFILE = {
     linkedin: 'https://www.linkedin.com/in/ayushivam22',
     resume: '/resume.html',
     resumePdf: 'https://drive.google.com/file/d/1cG4wb5-QOqb-s6ZbHQQid-BKXKMj7Kw1/view?usp=drive_link',
+    web3formsKey: import.meta.env.VITE_WEB3FORM_KEY || import.meta.env.VITE_WEB3FORMS_KEY || '',
   },
   navItems: [
     { id: 'judge', label: 'Case Study' },
