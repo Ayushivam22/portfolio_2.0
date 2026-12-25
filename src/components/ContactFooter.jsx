@@ -122,6 +122,16 @@ export default function ContactFooter({ onOpenContact }) {
             <FileText className="h-4 w-4 text-band-glow" />
             Résumé
           </a>
+          <a
+            href={PROFILE.links.resumePdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-magnetic="true"
+            className="inline-flex h-14 items-center gap-1.5 rounded-full border border-band-rule px-6 text-[16px] font-medium transition-colors hover:border-band-ink"
+          >
+            Download PDF
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
         </div>
       </div>
 

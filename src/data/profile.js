@@ -33,6 +33,7 @@ export const PROFILE = {
     github: 'https://github.com/Ayushivam22',
     linkedin: 'https://www.linkedin.com/in/ayushivam22',
     resume: '/resume.html',
+    resumePdf: 'https://drive.google.com/file/d/1cG4wb5-QOqb-s6ZbHQQid-BKXKMj7Kw1/view?usp=drive_link',
   },
   navItems: [
     { id: 'judge', label: 'Case Study' },

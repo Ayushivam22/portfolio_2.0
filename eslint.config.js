@@ -13,6 +13,7 @@ export default defineConfig([
     extends: ['js/recommended'],
     languageOptions: { globals: globals.browser },
     settings: {
+      'import-x/extensions': ['.js', '.jsx', '.mjs', '.cjs'],
       'import-x/resolver': {
         node: {
           extensions: ['.js', '.jsx', '.mjs', '.cjs'],
@@ -24,6 +25,7 @@ export default defineConfig([
         'error',
         {
           unusedExports: true,
+          src: ['.'],
           ignoreExports: ['eslint.config.js', 'vite.config.js', 'src/main.jsx'],
         },
       ],

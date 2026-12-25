@@ -42,14 +42,24 @@ export default function ExperienceTimeline() {
             <h2 className="t-h1 mt-2">Experience &amp; timeline</h2>
           </div>
 
-          <a
-            href={PROFILE.links.resume}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link font-medium"
-          >
-            Full résumé (PDF)
-          </a>
+          <div className="flex flex-wrap items-center gap-5">
+            <a
+              href={PROFILE.links.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link font-medium"
+            >
+              View résumé
+            </a>
+            <a
+              href={PROFILE.links.resumePdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link font-medium"
+            >
+              Download as PDF
+            </a>
+          </div>
         </div>
 
         <ol className="mt-12">

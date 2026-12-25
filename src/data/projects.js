@@ -2,8 +2,8 @@ export const JUDGE_CASE_STUDY = {
   eyebrow: 'Featured Engineering Case Study',
   title: 'Online Coding Judge & Code Execution Engine',
   lead: 'Built the execution engine from scratch instead of calling an external Judge0 API — decoupling ingestion from sandboxed Docker execution over Redis queues, semaphores, and PostgreSQL.',
-  repoUrl: 'https://github.com/Ayushivam22/online-coding-judge',
-  demoUrl: 'https://judge-demo.ayushshivam.dev',
+  repoUrl: 'https://github.com/Ayushivam22/Coding-platform-combined',
+  demoUrl: 'https://coding.aksbuilds.site',
   metrics: [
     { label: 'Architecture', value: 'API + Worker Split' },
     { label: 'Isolation', value: 'Docker cgroups' },
@@ -157,8 +157,9 @@ export const SELECTED_PROJECTS = [
     stack: ['Node.js', 'Express.js', 'Redis', 'Docker', 'PostgreSQL', 'AWS', 'Nginx', 'PM2'],
     accentBg: '#10201a',
     links: [
-      { label: 'Explore Case Study', href: '#judge', primary: true, internal: true },
-      { label: 'GitHub Repo', href: 'https://github.com/Ayushivam22/online-coding-judge', primary: false },
+      { label: 'Live Demo', href: 'https://coding.aksbuilds.site', primary: true },
+      { label: 'Explore Case Study', href: '#judge', primary: false, internal: true },
+      { label: 'GitHub Repo', href: 'https://github.com/Ayushivam22/Coding-platform-combined', primary: false },
     ],
     previewType: 'judge',
   },
@@ -175,7 +176,6 @@ export const SELECTED_PROJECTS = [
     accentBg: '#1b3a2d',
     links: [
       { label: 'Live Website', href: 'https://gymkhana.iiitbh.ac.in', primary: true },
-      { label: 'GitHub Repo', href: 'https://github.com/Ayushivam22/iiitbh-gymkhana', primary: false },
     ],
     previewType: 'gymkhana',
   },
@@ -204,7 +204,7 @@ export const SHOWCASE_SLIDES = [
     num: '01',
     title: 'Coding Judge',
     subtitle: 'Isolated Docker runner & queue telemetry',
-    url: 'judge.ayushshivam.dev/submissions/sub_8942',
+    url: 'compile.aksbuilds.site',
   },
   {
     id: 'gymkhana-ui',
