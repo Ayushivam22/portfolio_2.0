@@ -95,7 +95,7 @@ export default function ContactModal({ open, onClose }) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative w-full max-w-[520px] rounded-[28px] border border-rule bg-surface p-6 text-ink shadow-[0_40px_100px_-20px_rgba(0,0,0,0.5)] sm:p-8">
+      <div className="relative max-h-[90svh] w-full max-w-[520px] overflow-y-auto rounded-[28px] border border-rule bg-surface p-5 text-ink shadow-[0_40px_100px_-20px_rgba(0,0,0,0.5)] sm:p-8">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="t-sm font-mono uppercase tracking-[0.14em] text-chalk">
@@ -202,7 +202,7 @@ export default function ContactModal({ open, onClose }) {
               </p>
             )}
 
-            <div className="flex items-center justify-end gap-3 pt-2">
+            <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
               <a
                 href={`mailto:${PROFILE.links.email}?subject=Hello%20Ayush`}
                 className="inline-flex h-11 items-center gap-1.5 rounded-full border border-rule px-4 text-[14px] font-medium text-ink-2 hover:text-ink"

@@ -100,15 +100,25 @@ export default function Hero({ ready, onOpenContact }) {
       renderAsciiPortrait(canvas, img, { isDark });
     };
 
-    const handlePointerMove = (e) => {
+    const updateAtPoint = (clientX, clientY) => {
       const rect = container.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
       const pct = Math.max(6, Math.min(94, (x / rect.width) * 100));
       container.style.setProperty('--split', `${pct.toFixed(1)}%`);
       container.style.setProperty('--mx', `${x}px`);
       container.style.setProperty('--my', `${y}px`);
       container.style.setProperty('--r', '88px');
+    };
+
+    const handlePointerMove = (e) => {
+      updateAtPoint(e.clientX, e.clientY);
+    };
+
+    const handleTouchMove = (e) => {
+      const touch = e.touches?.[0];
+      if (!touch) return;
+      updateAtPoint(touch.clientX, touch.clientY);
     };
 
     const handlePointerLeave = () => {
@@ -130,6 +140,9 @@ export default function Hero({ ready, onOpenContact }) {
     window.addEventListener('resize', drawAscii);
     container.addEventListener('mousemove', handlePointerMove);
     container.addEventListener('mouseleave', handlePointerLeave);
+    container.addEventListener('touchstart', handleTouchMove, { passive: true });
+    container.addEventListener('touchmove', handleTouchMove, { passive: true });
+    container.addEventListener('touchend', handlePointerLeave);
 
     return () => {
       img.removeEventListener('load', drawAscii);
@@ -137,6 +150,9 @@ export default function Hero({ ready, onOpenContact }) {
       window.removeEventListener('resize', drawAscii);
       container.removeEventListener('mousemove', handlePointerMove);
       container.removeEventListener('mouseleave', handlePointerLeave);
+      container.removeEventListener('touchstart', handleTouchMove);
+      container.removeEventListener('touchmove', handleTouchMove);
+      container.removeEventListener('touchend', handlePointerLeave);
     };
   }, []);
 
@@ -169,15 +185,15 @@ export default function Hero({ ready, onOpenContact }) {
     <section
       id="top"
       ref={heroRef}
-      className="relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden pt-24"
+      className="relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden pt-20 sm:pt-24"
     >
       <div className="absolute inset-0 -z-10">
         <canvas ref={bgCanvasRef} aria-hidden="true" className="h-full w-full" />
       </div>
 
-      <div className="mx-auto grid w-full max-w-[1248px] flex-1 items-center gap-8 px-4 py-6 sm:px-6 lg:grid-cols-[1fr_minmax(300px,420px)_1fr] lg:gap-12">
+      <div className="mx-auto grid w-full max-w-[1248px] flex-1 items-center gap-6 px-4 py-4 sm:gap-8 sm:px-6 sm:py-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,420px)_minmax(0,1fr)] lg:gap-12">
         {/* Left Editorial Column */}
-        <div className="hero-side order-2 lg:order-1 lg:text-right">
+        <div className="hero-side order-2 min-w-0 lg:order-1 lg:text-right">
           <p className="t-sm font-mono uppercase tracking-[0.14em] text-ink-2">
             {PROFILE.label}
           </p>
@@ -204,11 +220,11 @@ export default function Hero({ ready, onOpenContact }) {
         </div>
 
         {/* Center Split Portrait + ASCII Character Canvas */}
-        <div className="hero-portrait order-1 mx-auto w-full max-w-[300px] sm:max-w-[360px] lg:order-2 lg:max-w-[420px]">
+        <div className="hero-portrait order-1 mx-auto w-full max-w-[260px] sm:max-w-[340px] lg:order-2 lg:max-w-[420px]">
           <div
             ref={portraitRef}
             data-cursor="ASCII"
-            className="split-portrait relative aspect-square w-full overflow-hidden rounded-[36px] border border-rule bg-surface shadow-[var(--tile-shadow)]"
+            className="split-portrait relative aspect-square w-full touch-pan-y overflow-hidden rounded-[28px] border border-rule bg-surface shadow-[var(--tile-shadow)] sm:rounded-[36px]"
           >
             {/* Profile Portrait Layer */}
             <img
@@ -230,12 +246,12 @@ export default function Hero({ ready, onOpenContact }) {
             />
           </div>
           <p className="mt-2.5 text-center font-mono text-[11px] text-ink-2">
-            Hover across portrait to reveal ASCII layer
+            Hover or slide across portrait to reveal ASCII layer
           </p>
         </div>
 
         {/* Right Positioning & CTAs */}
-        <div className="hero-side order-3">
+        <div className="hero-side order-3 min-w-0">
           <p className="t-sm font-mono text-chalk">{PROFILE.systemsTag}</p>
           <p className="mt-3 text-[clamp(26px,2.8vw,38px)] font-semibold leading-[1.08] tracking-[-0.04em]">
             {PROFILE.systemsHeadline}

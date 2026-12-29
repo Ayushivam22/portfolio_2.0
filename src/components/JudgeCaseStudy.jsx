@@ -138,8 +138,8 @@ export default function JudgeCaseStudy() {
 
       <div className="relative mx-auto max-w-[1248px] px-4 py-24 sm:px-6 sm:py-32">
         {/* Top Asymmetric Case-Study Hero */}
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.12fr]">
-          <div>
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:gap-12">
+          <div className="min-w-0">
             <p className="t-sm font-mono uppercase tracking-[0.14em] text-band-glow">
               {JUDGE_CASE_STUDY.eyebrow}
             </p>
@@ -189,16 +189,16 @@ export default function JudgeCaseStudy() {
           </div>
 
           {/* Interactive Browser + Terminal Execution Frame */}
-          <div className="judge-fade relative sm:pb-28 sm:pr-6">
-            <figure className="m-0 overflow-hidden rounded-[20px] border border-white/10 bg-[#0b1511] shadow-[0_40px_90px_-30px_rgba(0,0,0,0.75)]">
-              <figcaption className="flex h-10 items-center justify-between gap-3 border-b border-band-rule bg-[#12221b] px-4">
+          <div className="judge-fade relative min-w-0 sm:pb-28 sm:pr-6">
+            <figure className="m-0 min-w-0 overflow-hidden rounded-[20px] border border-white/10 bg-[#0b1511] shadow-[0_40px_90px_-30px_rgba(0,0,0,0.75)]">
+              <figcaption className="flex min-h-10 flex-wrap items-center justify-between gap-2 border-b border-band-rule bg-[#12221b] px-3 py-2 sm:px-4">
                 <span aria-hidden="true" className="flex shrink-0 gap-1.5">
                   <i className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
                   <i className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
                   <i className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
                 </span>
 
-                <div className="flex items-center gap-1 rounded-full border border-band-rule bg-[#0b1511] p-0.5">
+                <div className="flex flex-wrap items-center gap-1 rounded-full border border-band-rule bg-[#0b1511] p-0.5">
                   {Object.entries(SAMPLE_RUNS).map(([key, item]) => (
                     <button
                       key={key}
@@ -231,12 +231,12 @@ export default function JudgeCaseStudy() {
                 </button>
               </figcaption>
 
-              <div className="p-4 sm:p-5">
-                <div className="mb-3 flex items-center justify-between font-mono text-[11px] text-band-ink-2">
+              <div className="min-w-0 p-3.5 sm:p-5">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-band-ink-2">
                   <span>{currentRun.file}</span>
                   <span>sandbox: docker-isolated · 128MB cap</span>
                 </div>
-                <pre className="overflow-x-auto rounded-xl border border-band-rule bg-[#070f0c] p-4 font-mono text-[12.5px] leading-[1.6] text-[#d5e4dc]">
+                <pre className="w-full max-w-full overflow-x-auto rounded-xl border border-band-rule bg-[#070f0c] p-3 font-mono text-[11.5px] leading-[1.6] text-[#d5e4dc] sm:p-4 sm:text-[12.5px]">
                   <code>{currentRun.code}</code>
                 </pre>
 
@@ -247,7 +247,7 @@ export default function JudgeCaseStudy() {
                     return (
                       <div
                         key={s.stage}
-                        className={`flex items-start gap-3 rounded-xl border px-3 py-2 font-mono text-[11.5px] transition-all duration-300 ${
+                        className={`flex min-w-0 items-start gap-2 rounded-xl border px-3 py-2 font-mono text-[11px] transition-all duration-300 sm:gap-3 sm:text-[11.5px] ${
                           isFinal
                             ? 'border-band-glow/60 bg-band-glow/15 text-band-ink'
                             : active
@@ -262,7 +262,7 @@ export default function JudgeCaseStudy() {
                         >
                           [{s.stage}]
                         </span>
-                        <span className="leading-snug">{s.detail}</span>
+                        <span className="min-w-0 break-words leading-snug">{s.detail}</span>
                       </div>
                     );
                   })}
@@ -370,9 +370,9 @@ export default function JudgeCaseStudy() {
           </div>
 
           {/* Selected Node Internal Inspector */}
-          <div className="mt-4 rounded-[24px] border border-band-rule bg-band-node/80 p-6 sm:p-8">
-            <div className="grid gap-6 lg:grid-cols-[1fr_1.3fr] lg:items-center">
-              <div>
+          <div className="mt-4 rounded-[24px] border border-band-rule bg-band-node/80 p-5 sm:p-8">
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-center">
+              <div className="min-w-0">
                 <div className="flex items-center gap-2.5">
                   <Server className="h-4 w-4 text-band-glow" />
                   <span className="font-mono text-[12px] uppercase tracking-[0.12em] text-band-glow">

@@ -21,7 +21,7 @@ function ProjectVisual({ type }) {
               ISOLATED CONTAINER
             </span>
           </div>
-          <div className="mt-4 grid grid-cols-3 gap-2 font-mono text-[11px]">
+          <div className="mt-4 grid grid-cols-1 gap-2 font-mono text-[11px] sm:grid-cols-3">
             <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
               <span className="block text-[10px] text-[#a8b8ae]">QUEUE</span>
               <span className="mt-1 block font-semibold">Redis BRPOP</span>
@@ -71,7 +71,7 @@ function ProjectVisual({ type }) {
             </p>
           </div>
 
-          <div className="mt-3 grid grid-cols-3 gap-2.5">
+          <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
             <div className="rounded-xl border border-[#e2e4e9] bg-white p-3">
               <Layers className="h-4 w-4 text-[#1f6b4a]" />
               <p className="mt-1.5 text-[12px] font-semibold">Reusable UI</p>
@@ -188,15 +188,15 @@ export default function SelectedProjects() {
         {SELECTED_PROJECTS.map((project, idx) => (
           <article
             key={project.id}
-            className="work-card relative grid min-h-[min(640px,calc(100svh-120px))] overflow-hidden rounded-[32px] border border-rule bg-surface shadow-[var(--tile-shadow)] lg:sticky lg:grid-cols-[0.9fr_1.1fr]"
+            className="work-card relative grid min-h-[min(640px,calc(100svh-120px))] overflow-hidden rounded-[24px] border border-rule bg-surface shadow-[var(--tile-shadow)] sm:rounded-[32px] lg:sticky lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
             style={{ top: `calc(92px + ${idx * 16}px)` }}
           >
             <div
               aria-hidden="true"
-              className="card-shade pointer-events-none absolute inset-0 z-10 rounded-[32px] bg-black opacity-0"
+              className="card-shade pointer-events-none absolute inset-0 z-10 rounded-[24px] bg-black opacity-0 sm:rounded-[32px]"
             />
 
-            <div className="flex flex-col justify-between gap-8 p-6 sm:p-10">
+            <div className="flex min-w-0 flex-col justify-between gap-8 p-5 sm:p-10">
               <div>
                 <p className="t-sm flex flex-wrap items-center gap-x-3 gap-y-1 text-ink-2">
                   <span className="font-mono tabular-nums text-ink">{project.num}</span>
@@ -257,7 +257,7 @@ export default function SelectedProjects() {
             </div>
 
             <div
-              className="relative order-first flex items-center justify-center overflow-hidden p-6 sm:p-10 lg:order-none"
+              className="relative order-first flex min-w-0 items-center justify-center overflow-hidden p-5 sm:p-10 lg:order-none"
               style={{ background: project.accentBg }}
             >
               <div

@@ -71,24 +71,24 @@ export default function ContactFooter({ onOpenContact }) {
         </div>
 
         {/* Overlapping Signature Circular Magnetic CTA */}
-        <div className="relative mt-20 border-t border-band-rule">
+        <div className="relative mt-16 border-t border-band-rule sm:mt-20">
           <button
             type="button"
             onClick={onOpenContact}
             data-magnetic="true"
             data-cursor="Write"
-            className="absolute right-4 top-0 grid h-[144px] w-[144px] -translate-y-1/2 place-items-center rounded-full bg-chalk text-[16px] font-semibold text-chalk-ink shadow-[0_24px_60px_-15px_rgba(76,195,138,0.45)] transition-transform hover:scale-105 sm:right-[10%] sm:h-[176px] sm:w-[176px] sm:text-[17px]"
+            className="absolute right-4 top-0 grid h-[116px] w-[116px] -translate-y-1/2 place-items-center rounded-full bg-chalk text-[14px] font-semibold text-chalk-ink shadow-[0_24px_60px_-15px_rgba(76,195,138,0.45)] transition-transform hover:scale-105 sm:right-[10%] sm:h-[176px] sm:w-[176px] sm:text-[17px]"
           >
             Get in touch
           </button>
         </div>
 
         {/* Direct Links Pill Bar */}
-        <div className="mt-28 flex flex-wrap gap-3 sm:mt-20">
+        <div className="mt-20 flex flex-wrap gap-2.5 sm:gap-3">
           <a
             href={`mailto:${PROFILE.links.email}`}
             data-magnetic="true"
-            className="inline-flex h-14 items-center rounded-full border border-band-rule px-6 text-[16px] font-medium transition-colors hover:border-band-ink"
+            className="inline-flex h-12 max-w-full items-center truncate rounded-full border border-band-rule px-5 text-[14px] font-medium transition-colors hover:border-band-ink sm:h-14 sm:px-6 sm:text-[16px]"
           >
             {PROFILE.links.email}
           </a>
@@ -97,7 +97,7 @@ export default function ContactFooter({ onOpenContact }) {
             target="_blank"
             rel="noopener noreferrer"
             data-magnetic="true"
-            className="inline-flex h-14 items-center gap-1.5 rounded-full border border-band-rule px-6 text-[16px] font-medium transition-colors hover:border-band-ink"
+            className="inline-flex h-12 items-center gap-1.5 rounded-full border border-band-rule px-5 text-[14px] font-medium transition-colors hover:border-band-ink sm:h-14 sm:px-6 sm:text-[16px]"
           >
             GitHub
             <ArrowUpRight className="h-4 w-4" />
@@ -107,7 +107,7 @@ export default function ContactFooter({ onOpenContact }) {
             target="_blank"
             rel="noopener noreferrer"
             data-magnetic="true"
-            className="inline-flex h-14 items-center gap-1.5 rounded-full border border-band-rule px-6 text-[16px] font-medium transition-colors hover:border-band-ink"
+            className="inline-flex h-12 items-center gap-1.5 rounded-full border border-band-rule px-5 text-[14px] font-medium transition-colors hover:border-band-ink sm:h-14 sm:px-6 sm:text-[16px]"
           >
             LinkedIn
             <ArrowUpRight className="h-4 w-4" />
@@ -117,7 +117,7 @@ export default function ContactFooter({ onOpenContact }) {
             target="_blank"
             rel="noopener noreferrer"
             data-magnetic="true"
-            className="inline-flex h-14 items-center gap-2 rounded-full border border-band-rule px-6 text-[16px] font-medium transition-colors hover:border-band-ink"
+            className="inline-flex h-12 items-center gap-2 rounded-full border border-band-rule px-5 text-[14px] font-medium transition-colors hover:border-band-ink sm:h-14 sm:px-6 sm:text-[16px]"
           >
             <FileText className="h-4 w-4 text-band-glow" />
             Résumé
@@ -127,7 +127,7 @@ export default function ContactFooter({ onOpenContact }) {
             target="_blank"
             rel="noopener noreferrer"
             data-magnetic="true"
-            className="inline-flex h-14 items-center gap-1.5 rounded-full border border-band-rule px-6 text-[16px] font-medium transition-colors hover:border-band-ink"
+            className="inline-flex h-12 items-center gap-1.5 rounded-full border border-band-rule px-5 text-[14px] font-medium transition-colors hover:border-band-ink sm:h-14 sm:px-6 sm:text-[16px]"
           >
             Download PDF
             <ArrowUpRight className="h-4 w-4" />
@@ -171,7 +171,7 @@ export default function ContactFooter({ onOpenContact }) {
           </p>
         </div>
 
-        <div className="flex items-end justify-between gap-6 sm:justify-end">
+        <div className="flex flex-wrap items-end justify-between gap-4 sm:gap-6 sm:justify-end">
           <div>
             <p className="t-sm text-band-ink-2">Copyright</p>
             <p className="mt-1 text-[14px] text-band-ink-2">© 2026 {PROFILE.name}</p>

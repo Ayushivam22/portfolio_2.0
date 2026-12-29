@@ -40,7 +40,7 @@ export default function SystemShowcase() {
         const obj = { val: 0 };
         gsap.to(obj, {
           val: target,
-          duration: 1.4,
+          duration: 0.9,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: el,
@@ -68,9 +68,9 @@ export default function SystemShowcase() {
       aria-labelledby="showcase-title"
       className="relative border-b border-rule"
     >
-      <div className="mx-auto grid max-w-[1248px] items-center gap-10 px-4 py-24 sm:px-6 lg:min-h-[92svh] lg:grid-cols-[1fr_auto_1fr] lg:gap-14">
+      <div className="mx-auto grid max-w-[1248px] items-center gap-10 px-4 py-20 sm:px-6 sm:py-24 lg:min-h-[92svh] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-14">
         {/* Left Title & Animated Stats */}
-        <div>
+        <div className="min-w-0">
           <p className="t-sm font-mono uppercase tracking-[0.14em] text-chalk">
             Systems &amp; Craft
           </p>

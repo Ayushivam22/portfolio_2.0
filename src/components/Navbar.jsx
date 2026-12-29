@@ -92,7 +92,7 @@ export default function Navbar({ theme, toggleTheme, onOpenContact }) {
             height={32}
             className="h-8 w-8 rounded-full object-cover object-top"
           />
-          <span className="hidden text-[15px] font-semibold tracking-[-0.02em] sm:inline">
+          <span className="text-[14px] font-semibold tracking-[-0.02em] sm:text-[15px]">
             {PROFILE.shortName}
           </span>
         </a>
